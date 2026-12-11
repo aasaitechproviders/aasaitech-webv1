@@ -17,6 +17,7 @@ const PRODUCT_ICONS = {
   'smartedu':      ['fa-graduation-cap','fa-book','fa-school','fa-chalkboard-teacher','fa-atom','fa-calculator','fa-pencil-ruler','fa-microscope','fa-flask','fa-brain','fa-lightbulb','fa-award'],
   'aasai-tech-ai': ['fa-comments','fa-robot','fa-brain','fa-bolt','fa-image','fa-code','fa-cloud','fa-keyboard','fa-wifi','fa-microchip','fa-terminal','fa-atom'],
   'supportgent':   ['fa-headset','fa-comments','fa-envelope','fa-robot','fa-store','fa-globe','fa-mobile-alt','fa-satellite-dish','fa-chart-line','fa-bell','fa-inbox','fa-bolt'],
+  'stylora':       ['fa-wand-magic-sparkles','fa-camera','fa-image','fa-images','fa-palette','fa-star','fa-users','fa-film','fa-heart','fa-umbrella-beach','fa-mountain-sun','fa-bolt'],
 }
 
 // Each product gets a unique, distinct background icon color
@@ -26,6 +27,7 @@ const PRODUCT_BG_COLOR = {
   'smartedu':      '#38bdf8',   // sky blue — fresh, academic, trustworthy
   'aasai-tech-ai': '#34d399',   // mint green — free, open, tech-fresh
   'supportgent':   '#fb923c',   // warm amber-orange — energetic, support, action
+  'stylora':       '#f472b6',   // pink, from Stylora's own pink-to-orange brand gradient
 }
 
 // Structured data for a product page: the app itself plus its breadcrumb trail.

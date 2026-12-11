@@ -341,6 +341,65 @@ export const PRODUCTS = [
     ],
     tech: ['Custom system prompts', 'RAG knowledge base', 'Razorpay in-chat payments', 'WhatsApp / Instagram / Gmail', 'One-line embed widget', 'Token-based usage'],
   },
+  // ========================= STYLORA =========================
+  {
+    slug: 'stylora',
+    seo: {
+      title: 'Stylora: AI Photo Editions for You & Your Family | Aasai Tech',
+      description: 'Upload a photo of yourself or your family, pick a theme like Vice City, 1960s or Beach, and get the same people back in that style. Free photos every day.',
+      appCategory: 'PhotographyApplication',
+      freeToStart: true,
+    },
+    name: 'Stylora',
+    category: 'AI Photo Editions · Consumer',
+    icon: 'fa-wand-magic-sparkles',
+    color: '#e0337a',
+    soft: 'rgba(224,51,122,0.09)',
+    live: true,
+    heroImg: '/images/stylora-hero.webp',
+    url: 'https://stylora.aasaitech.in',
+    demoUrl: 'https://stylora.aasaitech.in',
+    demoLabel: 'Try Stylora Free',
+    short: 'Turn a photo of yourself or your whole family into any trending style, like Vice City, the 1960s or a beach holiday. Pick a theme, upload a photo, and download your edition in about 30 seconds.',
+    hero: {
+      badge: '✦ AI Photo Editions',
+      title: 'Be the star of every trend',
+      sub: 'Stylora takes a photo of you or your family and gives you back the same people in the theme you pick: Vice City, 1960s, Beach, Chinese, Canada, Thailand and more. Sign in with Google, upload a photo and your edition is ready in about 30 seconds.',
+      note: 'Free photos every day · Single or family photo · Ready in about 30 seconds',
+    },
+    metrics: [
+      { num: 'Free', label: 'Photos every day' },
+      { num: '~30s', label: 'To get your edition' },
+      { num: '1 or more', label: 'People per photo' },
+      { num: 'Google', label: 'One-tap sign-in' },
+    ],
+    steps: [
+      { icon: '🎨', title: 'Pick a theme', desc: 'Choose an edition such as Vice City, 1960s, Beach, Chinese or Thailand. New trends are added often.', time: 'Browse themes' },
+      { icon: '📸', title: 'Upload your photo', desc: 'A clear photo of yourself or your whole family. Photos where faces are visible work best.', time: 'Single or family' },
+      { icon: '✨', title: 'Get your edition', desc: 'In about 30 seconds you get a themed photo of the same people, ready to download and share.', time: 'Download & share' },
+    ],
+    features: [
+      { icon: '🎭', title: 'Trending theme editions', desc: 'A growing gallery of looks, from Vice City and the 1960s to beach, Chinese, Canada and Thailand editions. Browse what is popular, new or picked for you.' },
+      { icon: '👨‍👩‍👧', title: 'Family photos too', desc: 'Upload a group or family photo and everyone in it comes back in the same theme.' },
+      { icon: '🎁', title: 'Free photos every day', desc: 'Every signed-in user gets a set number of free photos each day. If a photo fails to generate, it does not count against your limit.' },
+      { icon: '✏️', title: 'Create your own theme', desc: 'Saw a trend on Instagram or YouTube? Describe the look and add a few reference pictures. The team reviews it and publishes it with your name as the creator.' },
+      { icon: '🖼️', title: 'My Photos', desc: 'Every edition you make is kept in My Photos, where you can download it again or delete it at any time.' },
+      { icon: '📱', title: 'Works on any phone', desc: 'Built for phones, tablets and laptops, in the browser. No app to install.' },
+    ],
+    audience: [
+      { emoji: '🤳', title: 'Anyone who loves a trend', desc: 'Try the latest photo trends on yourself without editing skills or paid apps.' },
+      { emoji: '👪', title: 'Families', desc: 'Put the whole family into a festive, retro or holiday theme from one photo.' },
+      { emoji: '📣', title: 'Creators', desc: 'Build a theme of your own and get credited as its creator when it is published.' },
+    ],
+    faq: [
+      { q: 'Is Stylora free?', a: 'Yes. Every signed-in user gets free photos each day. If a photo fails to generate, that try is not counted.' },
+      { q: 'Can I use a family or group photo?', a: 'Yes. Upload a photo of yourself or your whole family, and the same people come back in the theme you picked.' },
+      { q: 'How long does a photo take?', a: 'About 30 seconds from upload to your finished edition.' },
+      { q: 'Who can see my photos?', a: 'Your photos are private to you, and you can delete them anytime from My Photos. Please upload only photos you have permission to use.' },
+      { q: 'Can I suggest a new theme?', a: 'Yes. Use Create a theme to describe the look and add reference pictures. The team reviews it and publishes it with your name on it.' },
+    ],
+    tech: ['Google Gemini image AI', 'Google Sign-In', 'AWS Lambda + S3', 'MongoDB', 'Cloudflare Pages'],
+  },
 ]
 
 export const SERVICES = [
