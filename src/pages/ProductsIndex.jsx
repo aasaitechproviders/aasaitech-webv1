@@ -12,7 +12,7 @@ export default function ProductsIndex() {
   const rest = PRODUCTS.filter((p) => !p.featured)
   return (
     <div className="sp">
-      <SEO title="AI Products" path="/products" description="Explore Aasai Tech's four production AI systems — BoutiqueAI virtual try-on, Aasai SmartEDU school platform, Aasai Tech AI free chat, and SupportGent support & sales agents." />
+      <SEO fullTitle="AI SaaS Products for Retail, Education & Support | Aasai Tech" path="/products" description="Explore our live AI products: BoutiqueAI virtual try-on, SmartEDU school platform, SupportGent support agents and a free AI chat. Try every demo." />
 
       <section className="sp-hero ibg">
         <div className="sp-hero-bg" aria-hidden />

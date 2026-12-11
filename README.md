@@ -5,7 +5,7 @@ Fluent-inspired light style. Every product has its own dedicated page, including
 new **BoutiqueAI** virtual try-on product.
 
 Built with **React 18 + Vite + React Router** and **Framer Motion**, with
-**static prerendering** (`vite-react-ssg`) so every page is real HTML that ranks
+**static prerendering** (`scripts/prerender.mjs`) so every page is real HTML that ranks
 in search engines and loads instantly, then hydrates into a fast SPA.
 
 ## Quick start
@@ -28,11 +28,14 @@ This site uses **clean URLs + static prerendering** so every page ranks
 individually in search engines.
 
 - **Routing:** `BrowserRouter` with clean paths (`/products/boutique-ai`).
-- **Prerendering:** `vite-react-ssg` renders every route to a real static HTML
-  file at build time (`dist/products/boutique-ai.html`, etc.). Search engines
+- **Prerendering:** `npm run build` runs a normal Vite build, then a server
+  build of `src/entry-server.jsx`, then `scripts/prerender.mjs`, which renders
+  every route to a real static HTML file (`dist/about.html`,
+  `dist/products/boutique-ai.html`, etc.) plus `dist/404.html`. Search engines
   and social scrapers see full content **and** correct per-page meta on first
-  load — no JavaScript execution required. The same HTML then hydrates into the
-  interactive SPA for users.
+  load, with no JavaScript needed. The same HTML then hydrates into the
+  interactive SPA for users. New products in `content.js` are prerendered
+  automatically.
 - **Per-page meta** lives in `src/components/SEO.jsx` (one `<SEO />` per page).
   Each page gets its own `<title>`, description, canonical, and OG/Twitter tags
   baked into its HTML. Product pages derive theirs from `content.js` automatically.
@@ -51,9 +54,9 @@ individually in search engines.
    - **Build command:** `npm run build`
    - **Build output directory:** `dist`
 3. Cloudflare serves the prerendered HTML directly (e.g. `/products/smartedu`
-   resolves to `dist/products/smartedu.html`). The included `public/_redirects`
-   adds an SPA fallback (`/* -> /index.html 200`) for any path without a
-   prebuilt page, so unknown product slugs still load and show the in-app 404.
+   resolves to `dist/products/smartedu.html`). Unknown URLs get `dist/404.html`
+   with a real 404 status. There is deliberately no `_redirects` SPA fallback,
+   because it would answer every unknown URL with the home page.
 4. Add your custom domain `www.aasaitech.in` in the Pages project (the `CNAME`
    file is for GitHub Pages; on Cloudflare you set the domain in the dashboard).
 5. After the first deploy, submit `https://www.aasaitech.in/sitemap.xml` in
@@ -75,14 +78,15 @@ public/
   images/            # logo, about photo, brochure
   robots.txt         # crawler rules + sitemap pointer
   sitemap.xml        # auto-generated before each build
-  _redirects         # Cloudflare Pages SPA fallback
   CNAME / .nojekyll  # only needed if you also deploy to GitHub Pages
 scripts/
   generate-sitemap.mjs  # builds sitemap.xml from content.js
+  prerender.mjs         # writes a static HTML file per route after the build
 src/
   data/content.js    # ← ALL site content lives here (products, services, etc.)
-  routes.jsx         # route table (used by router + prerenderer)
-  main.jsx           # vite-react-ssg entry (hydrate + generate)
+  App.jsx            # route table (shared by browser and prerender)
+  main.jsx           # browser entry (hydrates prerendered HTML)
+  entry-server.jsx   # prerender entry (renders a URL to HTML + head tags)
   Layout.jsx         # nav + page outlet + footer + scroll mgmt
   components/        # Navbar, Footer, ProductCard, SEO
   pages/             # Home, ProductsIndex, ProductPage, About, Contact, NotFound
