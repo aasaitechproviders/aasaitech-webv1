@@ -2,7 +2,7 @@ import { useParams, Link, Navigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { useState } from 'react'
 import useReveal from '../hooks/useReveal.js'
-import SEO from '../components/SEO.jsx'
+import SEO, { ORIGIN } from '../components/SEO.jsx'
 import BgIcons from '../components/BgIcons.jsx'
 import { PRODUCTS } from '../data/content.js'
 import './ProductPage.css'
@@ -28,6 +28,34 @@ const PRODUCT_BG_COLOR = {
   'supportgent':   '#fb923c',   // warm amber-orange — energetic, support, action
 }
 
+// Structured data for a product page: the app itself plus its breadcrumb trail.
+function productJsonLd(p) {
+  const url = `${ORIGIN}/products/${p.slug}`
+  const app = {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: p.name,
+    url,
+    applicationCategory: p.seo?.appCategory || 'BusinessApplication',
+    operatingSystem: 'Web',
+    description: p.seo?.description || p.short,
+    publisher: { '@id': `${ORIGIN}/#org` },
+  }
+  if (p.seo?.freeToStart) {
+    app.offers = { '@type': 'Offer', price: '0', priceCurrency: 'INR' }
+  }
+  const crumbs = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${ORIGIN}/` },
+      { '@type': 'ListItem', position: 2, name: 'Products', item: `${ORIGIN}/products` },
+      { '@type': 'ListItem', position: 3, name: p.name, item: url },
+    ],
+  }
+  return [app, crumbs]
+}
+
 export default function ProductPage() {
   const { slug } = useParams()
   const p = PRODUCTS.find((x) => x.slug === slug)
@@ -46,7 +74,13 @@ export default function ProductPage() {
 
   return (
     <div className="pp" style={pageStyle}>
-      <SEO title={`${p.name} — ${p.category}`} description={p.short} path={`/products/${p.slug}`} />
+      <SEO
+        fullTitle={p.seo?.title}
+        title={`${p.name} — ${p.category}`}
+        description={p.seo?.description || p.short}
+        path={`/products/${p.slug}`}
+        jsonLd={productJsonLd(p)}
+      />
 
       {/* ── HERO ── */}
       <section className="pp-hero ibg">

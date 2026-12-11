@@ -9,7 +9,7 @@ export default function About() {
   useReveal([])
   return (
     <div className="sp">
-      <SEO title="About" path="/about" description="Aasai Tech is an AI-first software studio in Tamil Nadu — a DPIIT-recognized startup and NVIDIA Inception member building production-grade AI for the world." />
+      <SEO fullTitle="About Aasai Tech | AI-First Software Studio, Tamil Nadu" path="/about" description="Aasai Tech Providers Private Limited is a DPIIT-recognized startup and NVIDIA Inception member building AI, web and mobile software from Kallakurichi." />
       <section className="sp-hero ibg">
         <div className="sp-hero-bg" aria-hidden />
         <div className="sp-hero-accent" aria-hidden />

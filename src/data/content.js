@@ -45,6 +45,12 @@ export const PRODUCTS = [
   // ========================= BOUTIQUEAI =========================
   {
     slug: 'boutique-ai',
+    seo: {
+      title: 'AI Virtual Try-On for Boutiques & Saree Shops | BoutiqueAI',
+      description: 'Let customers try on sarees, dresses and jewellery from one selfie. Share a link on WhatsApp or Instagram. No app, no coding. Start free with BoutiqueAI.',
+      appCategory: 'BusinessApplication',
+      freeToStart: true,
+    },
     name: 'BoutiqueAI',
     category: 'Virtual Try-On · Retail',
     icon: 'fa-shirt',
@@ -137,6 +143,12 @@ export const PRODUCTS = [
   // ========================= AASAI SMARTEDU =========================
   {
     slug: 'smartedu',
+    seo: {
+      title: 'AI School Management Software | Aasai SmartEDU',
+      description: 'A multi-tenant school platform with a branded portal for every school, role-based dashboards and an AI tutor trained on your own study materials.',
+      appCategory: 'EducationalApplication',
+      freeToStart: false,
+    },
     name: 'Aasai SmartEDU',
     category: 'EdTech · Multi-Tenant SaaS',
     icon: 'fa-graduation-cap',
@@ -202,6 +214,12 @@ export const PRODUCTS = [
   // ========================= AASAI TECH AI =========================
   {
     slug: 'aasai-tech-ai',
+    seo: {
+      title: 'Free AI Chat in Your Browser | Aasai Tech AI',
+      description: 'A free browser-based AI assistant with image understanding, streaming replies, cloud-synced history and guest mode. No download or subscription.',
+      appCategory: 'UtilitiesApplication',
+      freeToStart: true,
+    },
     name: 'Aasai Tech AI',
     category: 'Free AI Chat · SaaS',
     icon: 'fa-comments',
@@ -254,6 +272,12 @@ export const PRODUCTS = [
   // ========================= SUPPORTGENT =========================
   {
     slug: 'supportgent',
+    seo: {
+      title: 'AI Chatbot for WhatsApp, Instagram & Website | SupportGent',
+      description: 'Build AI agents that answer questions, recommend products, take orders and reply 24/7 on your website, WhatsApp, Instagram and email.',
+      appCategory: 'BusinessApplication',
+      freeToStart: false,
+    },
     name: 'SupportGent',
     category: 'Customer Support & Sales · AI',
     icon: 'fa-headset',

@@ -2,34 +2,25 @@ import React from 'react'
 import ReactDOM from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import { HelmetProvider } from 'react-helmet-async'
-import Layout from './Layout.jsx'
-import { routes } from './routes.jsx'
-import { Routes, Route } from 'react-router-dom'
+import App from './App.jsx'
 import '@fortawesome/fontawesome-free/css/all.min.css'
 import './styles/global.css'
 
-import Home from './pages/Home.jsx'
-import ProductPage from './pages/ProductPage.jsx'
-import ProductsIndex from './pages/ProductsIndex.jsx'
-import About from './pages/About.jsx'
-import Contact from './pages/Contact.jsx'
-import NotFound from './pages/NotFound.jsx'
-
-ReactDOM.createRoot(document.getElementById('root')).render(
+const container = document.getElementById('root')
+const app = (
   <React.StrictMode>
     <HelmetProvider>
       <BrowserRouter>
-        <Routes>
-          <Route path="/" element={<Layout />}>
-            <Route index element={<Home />} />
-            <Route path="products" element={<ProductsIndex />} />
-            <Route path="products/:slug" element={<ProductPage />} />
-            <Route path="about" element={<About />} />
-            <Route path="contact" element={<Contact />} />
-            <Route path="*" element={<NotFound />} />
-          </Route>
-        </Routes>
+        <App />
       </BrowserRouter>
     </HelmetProvider>
   </React.StrictMode>
 )
+
+// Pages built by scripts/prerender.mjs already contain the rendered HTML,
+// so hydrate them; fall back to a normal client render otherwise (dev server).
+if (container.hasChildNodes()) {
+  ReactDOM.hydrateRoot(container, app)
+} else {
+  ReactDOM.createRoot(container).render(app)
+}

@@ -51,7 +51,7 @@ export default function Contact() {
 
   return (
     <div className="sp">
-      <SEO title="Contact" path="/contact" description="Get in touch with Aasai Tech for a product demo or to discuss your AI project. We reply within 24 hours on business days." />
+      <SEO fullTitle="Contact Aasai Tech | AI & Software Development, Tamil Nadu" path="/contact" description="Tell us about your AI product, chatbot, web or mobile app. Call or email Aasai Tech, and we'll get back to you within 24 hours on business days." />
       <section className="sp-hero ibg">
         <div className="sp-hero-bg" aria-hidden />
         <BgIcons icons={['fa-envelope','fa-phone-alt','fa-comment-dots','fa-headset','fa-paper-plane','fa-map-marker-alt','fa-clock','fa-bolt','fa-comments','fa-inbox','fa-at','fa-satellite-dish']} color="var(--blue)" />
