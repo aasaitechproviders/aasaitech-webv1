@@ -44,8 +44,8 @@ individually in search engines.
   intentionally **not** here — the SEO component owns them to avoid duplicates.
 - **`public/robots.txt`** allows all major crawlers and points to the sitemap.
 - **`public/sitemap.xml`** is generated before every build by
-  `scripts/generate-sitemap.mjs` (reads slugs from `content.js`, so new products
-  appear automatically). Lists clean URLs. Regenerate with `npm run sitemap`.
+  `scripts/generate-sitemap.mjs` (reads slugs from `content.js` and
+  `services.js`, so new products and services appear automatically). Lists clean URLs. Regenerate with `npm run sitemap`.
 
 ### Deploying to Cloudflare Pages
 
@@ -69,7 +69,17 @@ individually in search engines.
 
 Adding a new product to `PRODUCTS` in `content.js` automatically creates its
 page, its prerendered HTML, its sitemap entry, and its nav/footer links — no
-other changes needed.
+other changes needed. The same goes for service pages: add an entry to
+`SERVICE_PAGES` in `src/data/services.js` and it gets a page at
+`/services/<slug>`, prerendered HTML, a sitemap entry and a footer link.
+
+### Images
+
+Pages use the `.webp` copies in `public/images/` (resized for the web, about a
+third of the PNG size). The `.png` originals stay for the logo in structured
+data, social previews and favicons. When you add or replace an image, save a
+WebP copy next to it (for example with `cwebp` or an image editor) and point the
+page at the `.webp`. Images below the first screen use `loading="lazy"`.
 
 ## Project structure
 
@@ -84,12 +94,13 @@ scripts/
   prerender.mjs         # writes a static HTML file per route after the build
 src/
   data/content.js    # ← ALL site content lives here (products, services, etc.)
+  data/services.js   # copy for the /services/<slug> pages
   App.jsx            # route table (shared by browser and prerender)
   main.jsx           # browser entry (hydrates prerendered HTML)
   entry-server.jsx   # prerender entry (renders a URL to HTML + head tags)
   Layout.jsx         # nav + page outlet + footer + scroll mgmt
   components/        # Navbar, Footer, ProductCard, SEO
-  pages/             # Home, ProductsIndex, ProductPage, About, Contact, NotFound
+  pages/             # Home, ProductsIndex, ProductPage, ServicesIndex, ServicePage, About, Contact, NotFound
   hooks/useReveal.js # scroll-reveal animation hook
   styles/global.css  # design system / CSS variables
 ```

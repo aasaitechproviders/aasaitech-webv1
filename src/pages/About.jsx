@@ -34,7 +34,7 @@ export default function About() {
         <BgIcons icons={['fa-code','fa-brain','fa-server','fa-laptop-code','fa-cloud','fa-microchip','fa-cogs','fa-rocket','fa-users','fa-award','fa-globe','fa-shield']} color="var(--blue)" />
         <div className="container" style={{ position:'relative', zIndex:1 }}>
           <div className="about-img-wrap reveal">
-            <img src="/images/aboutus.png" alt="Aasai Tech team and workspace" />
+            <img src="/images/aboutus.webp" alt="Aasai Tech team and workspace" loading="lazy" decoding="async" />
           </div>
 
           <div className="stats-strip about-stats reveal">

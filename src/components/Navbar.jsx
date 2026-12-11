@@ -61,7 +61,7 @@ export default function Navbar() {
         </button>
 
         <Link to="/" className="nav-logo">
-          <img src="/images/logo.png" alt="Aasai Tech" />
+          <img src="/images/logo.webp" alt="Aasai Tech" width="40" height="41" />
           <span className="nav-logo-name">
             Aasai<em>Tech</em>
           </span>
@@ -103,9 +103,9 @@ export default function Navbar() {
             </div>
           </div>
 
-          <a className="nav-link" href="/#services" onClick={(e) => goAnchor(e, '#services')}>
+          <Link className="nav-link" to="/services">
             Services
-          </a>
+          </Link>
           <a className="nav-link" href="/#ragflow" onClick={(e) => goAnchor(e, '#ragflow')}>
             How AI Works
           </a>

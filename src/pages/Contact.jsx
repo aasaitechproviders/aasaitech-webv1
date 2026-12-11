@@ -84,7 +84,7 @@ export default function Contact() {
         <div className="container contact-layout" style={{ position:'relative', zIndex:1 }}>
           <div className="reveal">
             <div className="contact-img-wrap">
-              <img src="/images/contact-illustration.png" alt="Aasai Tech support" />
+              <img src="/images/contact-illustration.webp" alt="Aasai Tech support" loading="lazy" decoding="async" />
             </div>
             {[
               ['fa-envelope', 'Email', <a href={`mailto:${COMPANY.email}`} key="e">{COMPANY.email}</a>],

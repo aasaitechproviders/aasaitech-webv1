@@ -4,6 +4,7 @@ import { StaticRouter } from 'react-router-dom/server'
 import { HelmetProvider } from 'react-helmet-async'
 import App from './App.jsx'
 import { PRODUCTS } from './data/content.js'
+import { SERVICE_PAGES } from './data/services.js'
 
 // Every URL that gets its own static HTML file at build time.
 export const ROUTES = [
@@ -12,6 +13,8 @@ export const ROUTES = [
   '/about',
   '/contact',
   ...PRODUCTS.map((p) => `/products/${p.slug}`),
+  '/services',
+  ...SERVICE_PAGES.map((s) => `/services/${s.slug}`),
 ]
 
 // Renders one URL to HTML and returns the page's <head> tags from <SEO />.

@@ -112,7 +112,7 @@ export default function ProductPage() {
               <motion.p variants={fadeUp} custom={4} className="pp-note">{p.hero.note}</motion.p>
             </motion.div>
             <motion.div className="pp-hero-card" initial={{ opacity:0, scale:0.96 }} animate={{ opacity:1, scale:1 }} transition={{ duration:0.7, delay:0.2 }}>
-              {p.heroImg && <img src={p.heroImg} alt={`${p.name} screenshot`} className="pp-hero-img" />}
+              {p.heroImg && <img src={p.heroImg} alt={`${p.name} screenshot`} className="pp-hero-img" fetchpriority="high" />}
               <div className="pp-hero-card-body">
                 <div className="pp-card-ic" style={{ background:p.soft, color:p.color }}><i className={`fas ${p.icon}`} /></div>
                 <div className="pp-card-name">{p.name}</div>
@@ -165,7 +165,7 @@ export default function ProductPage() {
             </div>
             {p.slug === 'smartedu' && (
               <div className="pp-section-img pp-section-img--small reveal">
-                <img src="/images/smartedu-student.png" alt="Student using AI study assistant" />
+                <img src="/images/smartedu-student.webp" alt="Student using AI study assistant" loading="lazy" decoding="async" />
               </div>
             )}
             <div className="pp-steps">
@@ -193,12 +193,12 @@ export default function ProductPage() {
             </div>
             {p.slug === 'boutique-ai' && (
               <div className="pp-section-img reveal">
-                <img src="/images/boutique-storefront.png" alt="Indian boutique storefront" />
+                <img src="/images/boutique-storefront.webp" alt="Indian boutique storefront" loading="lazy" decoding="async" />
               </div>
             )}
             {p.slug === 'supportgent' && (
               <div className="pp-section-img pp-section-img--small reveal">
-                <img src="/images/supportgent-channels.png" alt="SupportGent multi-channel" />
+                <img src="/images/supportgent-channels.webp" alt="SupportGent multi-channel" loading="lazy" decoding="async" />
               </div>
             )}
             <div className="pp-who-grid">
