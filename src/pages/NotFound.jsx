@@ -1,9 +1,14 @@
 import { Link } from 'react-router-dom'
+import { Helmet } from 'react-helmet-async'
 import './SimplePage.css'
 
 export default function NotFound() {
   return (
     <div className="sp">
+      <Helmet>
+        <title>Page not found | Aasai Tech</title>
+        <meta name="robots" content="noindex" />
+      </Helmet>
       <section className="sp-hero" style={{ textAlign: 'center', paddingBottom: 120 }}>
         <div className="sp-hero-bg" aria-hidden />
         <div className="container">
