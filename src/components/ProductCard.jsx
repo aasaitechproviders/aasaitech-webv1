@@ -13,7 +13,7 @@ export default function ProductCard({ product, large = false }) {
       >
         <div className="pcf-visual">
           {p.heroImg ? (
-            <img src={p.heroImg} alt={p.name} className="pcf-hero-img" />
+            <img src={p.heroImg} alt={p.name} className="pcf-hero-img" loading="lazy" decoding="async" />
           ) : (
             <span className="pcf-ic"><i className={`fas ${p.icon}`} /></span>
           )}
@@ -56,7 +56,7 @@ export default function ProductCard({ product, large = false }) {
     <div className="pcard-wrap reveal" style={{ '--pc': p.color, '--pc-soft': p.soft }}>
       {p.heroImg && (
         <div className="pcard-img-wrap">
-          <img src={p.heroImg} alt={p.name} className="pcard-img" />
+          <img src={p.heroImg} alt={p.name} className="pcard-img" loading="lazy" decoding="async" />
           {p.live && <span className="pcard-live-badge">Live</span>}
         </div>
       )}

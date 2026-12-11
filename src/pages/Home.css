@@ -4,7 +4,7 @@
   position: absolute;
   top: 0; right: 0;
   width: 65%; height: 100%;
-  background-image: url('/images/india-ai-bg.png');
+  background-image: url('/images/india-ai-bg.webp');
   background-size: cover;
   background-position: center;
   opacity: 0.28;
@@ -184,6 +184,7 @@
 .service-row { display: grid; grid-template-columns: auto 1fr auto; gap: 22px; align-items: start; padding: 26px 0; border-top: 1px solid var(--border); transition: padding-left 0.2s; }
 .service-row:hover { padding-left: 8px; }
 .service-row:last-child { border-bottom: 1px solid var(--border); }
+a.service-row { color: inherit; text-decoration: none; }
 .sr-num { font-family: var(--mono); font-size: 0.85rem; color: var(--ink-3); padding-top: 4px; }
 .sr-ic { width: 44px; height: 44px; border-radius: 12px; background: var(--blue-soft); color: var(--blue); display: grid; place-items: center; font-size: 1.1rem; margin: 0 auto 12px; transition: background 0.2s, color 0.2s, transform 0.2s; }
 .service-row:hover .sr-ic { background: var(--blue); color: #fff; transform: scale(1.1); }
@@ -236,7 +237,7 @@
   flex-wrap: wrap;
   position: relative;
   overflow: hidden;
-  background-image: url('/images/cta-band-bg.png');
+  background-image: url('/images/cta-band-bg.webp');
   background-size: cover;
   background-position: center;
 }

@@ -5,6 +5,7 @@ import SEO from '../components/SEO.jsx'
 import ProductCard from '../components/ProductCard.jsx'
 import BgIcons from '../components/BgIcons.jsx'
 import { COMPANY, STATS, PARTNERS, PRODUCTS, SERVICES, CLIENTS, RAG_FLOW } from '../data/content.js'
+import { SERVICE_PAGES } from '../data/services.js'
 import './Home.css'
 
 const fadeUp = {
@@ -130,7 +131,7 @@ export default function Home() {
             <p className="section-sub">Traditional tools create friction. Our AI products eliminate it — giving your users instant, intelligent answers at scale.</p>
           </div>
           <div className="ps-before-after reveal">
-            <img src="/images/before-after-ai.png" alt="Before and after AI transformation" />
+            <img src="/images/before-after-ai.webp" alt="Before and after AI transformation" loading="lazy" decoding="async" />
           </div>
           <div className="ps-grid reveal">
             <div className="ps-col ps-problem">
@@ -159,16 +160,19 @@ export default function Home() {
             <h2 className="display-title">What we<br /><span className="text-blue">build</span><br /><span className="text-dim">for you.</span></h2>
             <p className="section-sub" style={{marginTop:'1.25rem'}}>End-to-end technology services from AI development to mobile apps and cloud infrastructure.</p>
             <Link to="/contact" className="btn btn-ink" style={{marginTop:'2rem'}}>Start a Project <i className="fas fa-arrow-right" style={{fontSize:'0.8rem'}} /></Link>
-            <div className="services-img-wrap"><img src="/images/services-illustration.png" alt="AI development team" /></div>
+            <div className="services-img-wrap"><img src="/images/services-illustration.webp" alt="AI development team" loading="lazy" decoding="async" /></div>
           </div>
           <div className="services-list">
-            {SERVICES.map(s => (
-              <div className="service-row reveal" key={s.num}>
-                <span className="sr-num">{s.num}</span>
-                <div className="sr-body"><div className="sr-ic"><i className={`fas ${s.icon}`} /></div><div className="sr-name">{s.name}</div><p className="sr-desc">{s.desc}</p></div>
-                <span className="sr-arrow"><i className="fas fa-arrow-up-right-from-square" /></span>
-              </div>
-            ))}
+            {SERVICES.map(s => {
+              const page = SERVICE_PAGES.find(p => p.num === s.num)
+              return (
+                <Link to={page ? `/services/${page.slug}` : '/services'} className="service-row reveal" key={s.num}>
+                  <span className="sr-num">{s.num}</span>
+                  <div className="sr-body"><div className="sr-ic"><i className={`fas ${s.icon}`} /></div><div className="sr-name">{s.name}</div><p className="sr-desc">{s.desc}</p></div>
+                  <span className="sr-arrow"><i className="fas fa-arrow-up-right-from-square" /></span>
+                </Link>
+              )
+            })}
           </div>
         </div>
       </section>
@@ -194,7 +198,7 @@ export default function Home() {
               </div>
             ))}
           </div>
-          <div className="rag-diagram-img reveal"><img src="/images/rag-diagram.png" alt="RAG AI pipeline" /></div>
+          <div className="rag-diagram-img reveal"><img src="/images/rag-diagram.webp" alt="RAG AI pipeline" loading="lazy" decoding="async" /></div>
           <div className="rag-tech reveal">
             {['Azure OpenAI Embeddings','MongoDB Atlas Vector Search','Google Gemini / GPT','AWS Lambda Serverless','Streaming SSE Output'].map(t => (
               <span className="rag-pill" key={t}><i className="fas fa-circle" /> {t}</span>

@@ -12,6 +12,8 @@ const ORIGIN = 'https://www.aasaitech.in'
 // Pull slugs out of content.js without importing JSX/runtime deps
 const content = readFileSync(resolve(__dirname, '../src/data/content.js'), 'utf8')
 const slugs = [...content.matchAll(/slug:\s*'([^']+)'/g)].map((m) => m[1])
+const services = readFileSync(resolve(__dirname, '../src/data/services.js'), 'utf8')
+const serviceSlugs = [...services.matchAll(/slug:\s*'([^']+)'/g)].map((m) => m[1])
 
 const today = new Date().toISOString().slice(0, 10)
 
@@ -21,6 +23,8 @@ const urls = [
   { loc: `${ORIGIN}/about`, priority: '0.7', freq: 'monthly' },
   { loc: `${ORIGIN}/contact`, priority: '0.7', freq: 'monthly' },
   ...slugs.map((s) => ({ loc: `${ORIGIN}/products/${s}`, priority: '0.8', freq: 'monthly' })),
+  { loc: `${ORIGIN}/services`, priority: '0.8', freq: 'monthly' },
+  ...serviceSlugs.map((s) => ({ loc: `${ORIGIN}/services/${s}`, priority: '0.8', freq: 'monthly' })),
 ]
 
 const xml = `<?xml version="1.0" encoding="UTF-8"?>

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
-import { COMPANY, PRODUCTS, SERVICES } from '../data/content.js'
+import { COMPANY, PRODUCTS } from '../data/content.js'
+import { SERVICE_PAGES } from '../data/services.js'
 import './Footer.css'
 
 export default function Footer() {
@@ -9,7 +10,7 @@ export default function Footer() {
       <div className="container footer-grid">
         <div className="footer-brand">
           <Link to="/" className="footer-logo">
-            <img src="/images/logo.png" alt="Aasai Tech" />
+            <img src="/images/logo.webp" alt="Aasai Tech" width="40" height="41" loading="lazy" decoding="async" />
             <span>
               Aasai<em>Tech</em>
             </span>
@@ -57,9 +58,9 @@ export default function Footer() {
         <div className="footer-col">
           <h5>Services</h5>
           <ul>
-            {SERVICES.slice(0, 6).map((s) => (
-              <li key={s.num}>
-                <Link to="/#services">{s.name}</Link>
+            {SERVICE_PAGES.map((s) => (
+              <li key={s.slug}>
+                <Link to={`/services/${s.slug}`}>{s.name}</Link>
               </li>
             ))}
           </ul>
